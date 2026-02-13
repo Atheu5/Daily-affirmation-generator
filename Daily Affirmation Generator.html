@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Affirmations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animated background elements */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -50px;
+            right: -50px;
+            animation-delay: 7s;
+        }
+        
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 10%;
+            animation-delay: 14s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+        
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        .icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .affirmation-card {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            padding: 45px 35px;
+            margin-bottom: 35px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .affirmation-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 8em;
+            color: rgba(102, 126, 234, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .affirmation-text {
+            color: #333;
+            font-size: 1.8em;
+            line-height: 1.6;
+            font-weight: 500;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+            animation: slideIn 0.6s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .category-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        
+        .btn {
+            padding: 16px 40px;
+            font-size: 1.1em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            box-shadow: 0 5px 20px rgba(168, 237, 234, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(168, 237, 234, 0.5);
+        }
+        
+        .share-btn {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            box-shadow: 0 5px 20px rgba(86, 171, 47, 0.4);
+        }
+        
+        .share-btn:hover {
+            box-shadow: 0 8px 25px rgba(86, 171, 47, 0.5);
+        }
+        
+        .date-display {
+            color: #999;
+            font-size: 0.95em;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        .filter-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-label {
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+            font-size: 0.95em;
+        }
+        
+        .category-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filter-chip {
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: 2px solid #ddd;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .filter-chip:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .filter-chip.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .favorites-section {
+            background: #fff9e6;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+        
+        .favorites-section p {
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 5px;
+        }
+        
+        .favorite-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .favorite-btn.favorited {
+            animation: heartBeat 0.5s;
+        }
+        
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 35px 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .affirmation-text {
+                font-size: 1.4em;
+            }
+            
+            .affirmation-card {
+                padding: 35px 25px;
+                min-height: 250px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .icon {
+                font-size: 3em;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .affirmation-text {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+    <div class="bg-circle circle-3"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="icon">✨</div>
+            <h1>Daily Affirmations</h1>
+            <p class="subtitle">Inspire your day with positivity</p>
+        </div>
+        
+        <div class="filter-section">
+            <label class="filter-label">Choose a theme:</label>
+            <div class="category-filters">
+                <div class="filter-chip active" onclick="filterCategory('All')">All</div>
+                <div class="filter-chip" onclick="filterCategory('Success')">Success</div>
+                <div class="filter-chip" onclick="filterCategory('Confidence')">Confidence</div>
+                <div class="filter-chip" onclick="filterCategory('Gratitude')">Gratitude</div>
+                <div class="filter-chip" onclick="filterCategory('Peace')">Peace</div>
+                <div class="filter-chip" onclick="filterCategory('Growth')">Growth</div>
+                <div class="filter-chip" onclick="filterCategory('Love')">Love</div>
+            </div>
+        </div>
+        
+        <div class="affirmation-card" id="affirmationCard">
+            <div class="affirmation-text" id="affirmationText"></div>
+            <div class="category-tag" id="categoryTag"></div>
+        </div>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button class="favorite-btn" id="favoriteBtn" onclick="toggleFavorite()">🤍</button>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn" onclick="getNewAffirmation()">
+                <span>New Affirmation</span>
+            </button>
+            <button class="btn btn-secondary" onclick="copyToClipboard()">
+                <span>Copy</span>
+            </button>
+            <button class="btn share-btn" onclick="shareAffirmation()">
+                <span>Share</span>
+            </button>
+        </div>
+        
+        <div class="date-display" id="dateDisplay"></div>
+        
+        <div class="favorites-section">
+            <p><strong>Favorites saved:</strong> <span id="favCount">0</span></p>
+            <button class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.9em;" onclick="showFavorites()">
+                <span>View Favorites</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        const affirmations = [
+            // Success
+            { text: "I am capable of achieving anything I set my mind to.", category: "Success" },
+            { text: "Success flows to me easily and effortlessly.", category: "Success" },
+            { text: "I am worthy of all the good things that happen in my life.", category: "Success" },
+            { text: "Every challenge I face is an opportunity to grow and improve.", category: "Success" },
+            { text: "I create my own path and walk it with joy.", category: "Success" },
+            { text: "My potential is limitless, and I choose to act on it today.", category: "Success" },
+            { text: "I am a magnet for success and good fortune.", category: "Success" },
+            { text: "I turn every obstacle into an opportunity.", category: "Success" },
+            { text: "My success is inevitable because I never give up.", category: "Success" },
+            { text: "I am building the life of my dreams, one day at a time.", category: "Success" },
+            
+            // Confidence
+            { text: "I am confident in my abilities and trust my inner wisdom.", category: "Confidence" },
+            { text: "I believe in myself and my ability to succeed.", category: "Confidence" },
+            { text: "I am enough, just as I am.", category: "Confidence" },
+            { text: "My voice matters and I speak with confidence.", category: "Confidence" },
+            { text: "I radiate confidence, self-respect, and inner harmony.", category: "Confidence" },
+            { text: "I trust myself to make the right decisions.", category: "Confidence" },
+            { text: "I am proud of who I am becoming.", category: "Confidence" },
+            { text: "My confidence grows stronger every day.", category: "Confidence" },
+            { text: "I embrace my uniqueness and let my light shine.", category: "Confidence" },
+            { text: "I am bold, brave, and brilliant.", category: "Confidence" },
+            
+            // Gratitude
+            { text: "I am grateful for all the blessings in my life.", category: "Gratitude" },
+            { text: "I appreciate every moment and live in the present.", category: "Gratitude" },
+            { text: "Gratitude fills my heart and guides my actions.", category: "Gratitude" },
+            { text: "I am thankful for my journey and everything I've learned.", category: "Gratitude" },
+            { text: "Every day I find new reasons to be grateful.", category: "Gratitude" },
+            { text: "I choose to see the good in every situation.", category: "Gratitude" },
+            { text: "My heart overflows with appreciation for life's gifts.", category: "Gratitude" },
+            { text: "I am blessed beyond measure.", category: "Gratitude" },
+            { text: "Gratitude transforms my perspective and enriches my life.", category: "Gratitude" },
+            { text: "I celebrate the abundance that surrounds me.", category: "Gratitude" },
+            
+            // Peace
+            { text: "I am at peace with who I am and where I am in life.", category: "Peace" },
+            { text: "I release all worry and embrace peace of mind.", category: "Peace" },
+            { text: "Calmness washes over me with every breath I take.", category: "Peace" },
+            { text: "I let go of what I cannot control and find peace within.", category: "Peace" },
+            { text: "My mind is quiet, my heart is calm, my soul is at peace.", category: "Peace" },
+            { text: "I choose peace over worry, every single time.", category: "Peace" },
+            { text: "Serenity flows through me like a gentle river.", category: "Peace" },
+            { text: "I am safe, I am supported, I am at peace.", category: "Peace" },
+            { text: "Inner peace is my natural state of being.", category: "Peace" },
+            { text: "I breathe in calm and exhale tension.", category: "Peace" },
+            
+            // Growth
+            { text: "I am constantly growing and evolving into a better version of myself.", category: "Growth" },
+            { text: "Every experience teaches me something valuable.", category: "Growth" },
+            { text: "I embrace change as an opportunity for growth.", category: "Growth" },
+            { text: "My past does not define me; I am creating my future now.", category: "Growth" },
+            { text: "I am open to learning and expanding my horizons.", category: "Growth" },
+            { text: "Each day I become stronger, wiser, and more resilient.", category: "Growth" },
+            { text: "I welcome new challenges that help me grow.", category: "Growth" },
+            { text: "Personal growth is my priority and my passion.", category: "Growth" },
+            { text: "I am patient with my progress and celebrate small wins.", category: "Growth" },
+            { text: "Every step forward is a victory worth celebrating.", category: "Growth" },
+            
+            // Love
+            { text: "I am worthy of love and I give and receive it freely.", category: "Love" },
+            { text: "Love flows through me and touches everyone I meet.", category: "Love" },
+            { text: "I love and accept myself unconditionally.", category: "Love" },
+            { text: "My heart is open to giving and receiving love.", category: "Love" },
+            { text: "I attract loving and supportive relationships.", category: "Love" },
+            { text: "I choose to see the world through the lens of love.", category: "Love" },
+            { text: "I am surrounded by people who love and appreciate me.", category: "Love" },
+            { text: "Love is my superpower and I share it generously.", category: "Love" },
+            { text: "I deserve healthy, fulfilling relationships.", category: "Love" },
+            { text: "My capacity to love grows deeper every day.", category: "Love" },
+            
+            // Additional Mixed Affirmations
+            { text: "Today is full of possibilities and I embrace them all.", category: "Success" },
+            { text: "I trust the timing of my life.", category: "Peace" },
+            { text: "I am the architect of my life; I build its foundation.", category: "Success" },
+            { text: "My body is healthy, my mind is brilliant, my soul is tranquil.", category: "Peace" },
+            { text: "I forgive myself and set myself free.", category: "Growth" },
+            { text: "I am in charge of how I feel, and I choose happiness.", category: "Peace" },
+            { text: "My life is a gift and I appreciate everything I have.", category: "Gratitude" },
+            { text: "I am resilient and can get through anything.", category: "Confidence" },
+            { text: "I am becoming the best version of myself.", category: "Growth" },
+            { text: "Everything I need is already within me.", category: "Confidence" },
+            { text: "I attract positive energy and positive people.", category: "Love" },
+            { text: "I am exactly where I need to be right now.", category: "Peace" },
+            { text: "My dreams are valid and achievable.", category: "Success" },
+            { text: "I release the need to be perfect and accept myself as I am.", category: "Confidence" },
+            { text: "Today I choose joy, no matter what comes my way.", category: "Gratitude" },
+            { text: "I am a powerful creator of my reality.", category: "Success" },
+            { text: "Abundance is my birthright and I claim it now.", category: "Success" },
+            { text: "I speak kindly to myself and treat myself with compassion.", category: "Love" },
+            { text: "My intuition guides me in the right direction.", category: "Confidence" },
+            { text: "I am learning to trust the process of life.", category: "Growth" },
+            { text: "I release all negative thoughts and embrace positive energy.", category: "Peace" },
+            { text: "I am a beacon of love and compassion.", category: "Love" },
+            { text: "My mind is full of brilliant ideas.", category: "Success" },
+            { text: "I am free to create the life I desire.", category: "Growth" },
+            { text: "I celebrate my wins, no matter how small.", category: "Gratitude" },
+            { text: "I am more than my circumstances; I am limitless potential.", category: "Confidence" },
+            { text: "Every breath I take fills me with peace and purpose.", category: "Peace" },
+            { text: "I choose courage over fear, always.", category: "Confidence" },
+            { text: "My journey is unique and unfolding perfectly.", category: "Growth" },
+            { text: "I radiate positive energy and attract good things.", category: "Love" }
+        ];
+        let currentAffirmation = null;
+        let activeCategory = 'All';
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        function updateDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('en-US', options);
+            document.getElementById('dateDisplay').textContent = today;
+        }
+        function filterCategory(category) {
+            activeCategory = category;
+            
+            // Update active state
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            getNewAffirmation();
+        }
+        function getFilteredAffirmations() {
+            if (activeCategory === 'All') {
+                return affirmations;
+            }
+            return affirmations.filter(aff => aff.category === activeCategory);
+        }
+        function getNewAffirmation() {
+            const filtered = getFilteredAffirmations();
+            const randomIndex = Math.floor(Math.random() * filtered.length);
+            currentAffirmation = filtered[randomIndex];
+            
+            displayAffirmation();
+        }
+        function displayAffirmation() {
+            const card = document.getElementById('affirmationCard');
+            const text = document.getElementById('affirmationText');
+            const category = document.getElementById('categoryTag');
+            
+            // Fade out
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                text.textContent = currentAffirmation.text;
+                category.textContent = currentAffirmation.category;
+                
+                // Update favorite button
+                updateFavoriteButton();
+                
+                // Fade in
+                card.style.transition = 'all 0.5s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+            }, 300);
+        }
+        function updateFavoriteButton() {
+            const btn = document.getElementById('favoriteBtn');
+            const isFavorited = favorites.some(fav => fav.text === currentAffirmation.text);
+            btn.textContent = isFavorited ? '❤️' : '🤍';
+            btn.classList.toggle('favorited', isFavorited);
+        }
+        function toggleFavorite() {
+            const index = favorites.findIndex(fav => fav.text === currentAffirmation.text);
+            
+            if (index > -1) {
+                // Remove from favorites
+                favorites.splice(index, 1);
+            } else {
+                // Add to favorites
+                favorites.push(currentAffirmation);
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavoriteButton();
+            updateFavoriteCount();
+            
+            // Animate
+            document.getElementById('favoriteBtn').classList.add('favorited');
+            setTimeout(() => {
+                document.getElementById('favoriteBtn').classList.remove('favorited');
+            }, 500);
+        }
+        function updateFavoriteCount() {
+            document.getElementById('favCount').textContent = favorites.length;
+        }
+        function showFavorites() {
+            if (favorites.length === 0) {
+                alert('You haven\'t saved any favorites yet! Click the heart button to save affirmations you love.');
+                return;
+            }
+            
+            const favList = favorites.map((fav, index) => 
+                `${index + 1}. "${fav.text}" - ${fav.category}`
+            ).join('\n\n');
+            
+            alert('Your Favorite Affirmations:\n\n' + favList);
+        }
+        function copyToClipboard() {
+            const text = currentAffirmation.text;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showNotification('Copied to clipboard!');
+                });
+            } else {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showNotification('Copied to clipboard!');
+            }
+        }
+        function shareAffirmation() {
+            const text = `"${currentAffirmation.text}" - Daily Affirmation`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Daily Affirmation',
+                    text: text
+                }).catch(() => {
+                    // User cancelled or error
+                });
+            } else {
+                copyToClipboard();
+                showNotification('Copied! You can now paste it to share.');
+            }
+        }
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+                color: white;
+                padding: 15px 30px;
+                border-radius: 50px;
+                font-weight: 600;
+                box-shadow: 0 5px 20px rgba(86, 171, 47, 0.4);
+                z-index: 1000;
+                animation: slideUp 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(-50%) translateY(20px)';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+        // Initialize on page load
+        window.onload = function() {
+            updateDate();
+            getNewAffirmation();
+            updateFavoriteCount();
+        };
+    </script>
+</body>
+</html>
